@@ -14,6 +14,7 @@
   <img alt="Chrome 119 or later" src="https://img.shields.io/badge/Chrome-119%2B-1a73e8?logo=googlechrome&amp;logoColor=white">
   <img alt="OCR runs on your device" src="https://img.shields.io/badge/OCR-on--device-15803d">
   <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-15803d">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-6b7280"></a>
 </p>
 
 <p align="center">
@@ -22,7 +23,8 @@
   <a href="#usage">Usage</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#privacy">Privacy</a> ·
-  <a href="#limitations">Limitations</a>
+  <a href="#limitations">Limitations</a> ·
+  <a href="#license">License</a>
 </p>
 
 ---
@@ -228,3 +230,9 @@ The exact versions are listed in [`vendor/VERSIONS.json`](vendor/VERSIONS.json).
 Bug reports and pull requests are welcome on
 [GitHub](https://github.com/sanjaysaini383/CPC/issues). If CPC doesn't unlock a
 site, please include the page address, what you tried, and what happened.
+
+## License
+
+CPC is released under the [MIT License](LICENSE). The libraries bundled in
+`vendor/` keep their own licenses (Apache-2.0); see
+[Third-party software](#third-party-software).
