@@ -1,33 +1,7 @@
-<p align="center">
-  <img src="icons/icon128.png" width="96" height="96" alt="CPC icon">
-</p>
+# CPC — Copy & Paste Unlocker
 
-<h1 align="center">CPC — Copy &amp; Paste Unlocker</h1>
-
-<p align="center">
-  A Chrome extension that turns copy, paste, right-click and text selection back on
-  for websites that block them, and reads text that can't be copied at all.
-</p>
-
-<p align="center">
-  <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-1a73e8">
-  <img alt="Chrome 119 or later" src="https://img.shields.io/badge/Chrome-119%2B-1a73e8?logo=googlechrome&amp;logoColor=white">
-  <img alt="OCR runs on your device" src="https://img.shields.io/badge/OCR-on--device-15803d">
-  <img alt="No tracking" src="https://img.shields.io/badge/tracking-none-15803d">
-  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-6b7280"></a>
-</p>
-
-<p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#usage">Usage</a> ·
-  <a href="#how-it-works">How it works</a> ·
-  <a href="#privacy">Privacy</a> ·
-  <a href="#limitations">Limitations</a> ·
-  <a href="#license">License</a>
-</p>
-
----
+A Chrome extension that turns copy, paste, right-click and text selection back
+on for websites that block them, and reads text that can't be copied at all.
 
 ## Features
 
@@ -73,10 +47,9 @@ extension.
 3. If something is still blocked, click **Reload page**. After a reload, CPC
    starts before any of the site's own scripts.
 
-> [!TIP]
-> Unlock only the sites that need it. **Unlock on all sites** works everywhere,
-> but it can interfere with web apps that handle copy and paste themselves, such
-> as Google Docs, Figma and online code editors.
+Tip: unlock only the sites that need it. **Unlock on all sites** works
+everywhere, but it can interfere with web apps that handle copy and paste
+themselves, such as Google Docs, Figma and online code editors.
 
 ### Toolbar popup
 
@@ -223,16 +196,14 @@ PDF reader ship in `vendor/`, each with its license:
 - [pdf.js](https://github.com/mozilla/pdf.js) (`pdfjs-dist`, Apache-2.0), with
   its character maps and image decoders.
 
-The exact versions are listed in [`vendor/VERSIONS.json`](vendor/VERSIONS.json).
+The exact versions are listed in `vendor/VERSIONS.json`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on
-[GitHub](https://github.com/sanjaysaini383/CPC/issues). If CPC doesn't unlock a
-site, please include the page address, what you tried, and what happened.
+Bug reports and pull requests are welcome. If CPC doesn't unlock a site, please
+include the page address, what you tried, and what happened.
 
 ## License
 
-CPC is released under the [MIT License](LICENSE). The libraries bundled in
-`vendor/` keep their own licenses (Apache-2.0); see
-[Third-party software](#third-party-software).
+CPC is released under the MIT License (see `LICENSE`). The libraries bundled in
+`vendor/` keep their own licenses (Apache-2.0).
