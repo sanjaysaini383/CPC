@@ -3,7 +3,7 @@
   "name": "CPC — Copy & Paste Unlocker",
   "short_name": "CPC",
   "version": "1.1.0",
-  "description": "Re-enable copy, paste, cut, right-click and text selection on sites that block them. Reads text from images, canvas and scrambled fonts.",
+  "description": "Re-enable copy, paste, right-click and text selection on sites that block them. Reads text from images, canvas and scrambled fonts.",
   "minimum_chrome_version": "119",
   "permissions": [
     "scripting",
