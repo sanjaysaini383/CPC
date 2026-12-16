@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPC — PDF as text</title>
+  <link rel="stylesheet" href="pdf.css" />
+</head>
+<body>
+  <header class="bar">
+    <img src="../icons/icon32.png" alt="" width="20" height="20" />
+    <div class="title">
+      <strong id="docTitle">PDF as text</strong>
+      <span id="docInfo"></span>
+    </div>
+    <div class="actions">
+      <select id="lang" aria-label="OCR language" title="Language for reading scanned pages"></select>
+      <button type="button" id="ocrAllBtn" hidden>Read scanned pages (OCR)</button>
+      <button type="button" id="saveBtn" disabled>Save .txt</button>
+      <button type="button" id="copyAllBtn" class="primary" disabled>Copy all</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="status" class="status">Loading…</p>
+
+    <section id="picker" class="picker" hidden>
+      <p id="pickerText">Choose a PDF file to show its text.</p>
+      <label class="file">
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" />
+        <span>Choose a PDF…</span>
+      </label>
+    </section>
+
+    <div id="pages"></div>
+  </main>
+
+  <script type="module" src="pdf.js"></script>
+</body>
+</html>

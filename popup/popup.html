@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPC — Copy &amp; Paste Unlocker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <img src="../icons/icon48.png" alt="" width="28" height="28" />
+    <div>
+      <h1>CPC</h1>
+      <p class="sub">Copy &amp; Paste Unlocker</p>
+    </div>
+  </header>
+
+  <section class="card" id="siteCard" hidden>
+    <div class="host" id="host">…</div>
+    <label class="row toggle">
+      <span>
+        <strong>Unlock this site</strong>
+        <small id="siteHint">Allow copy, paste, right-click &amp; selection</small>
+      </span>
+      <input type="checkbox" id="siteToggle" role="switch" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <div class="notice" id="reloadNotice" hidden>
+      Still blocked? Some sites install their blockers before CPC can act on an open page.
+      <button type="button" id="reloadBtn">Reload page</button>
+    </div>
+  </section>
+
+  <section class="card page-status" id="pageStatus" hidden>
+    <strong id="statusTitle"></strong>
+    <p id="statusText"></p>
+    <div class="status-actions" id="statusActions"></div>
+  </section>
+
+  <section class="card">
+    <label class="row toggle">
+      <span>
+        <strong>Unlock on all sites</strong>
+        <small>May break custom copy/paste in apps like Google Docs</small>
+      </span>
+      <input type="checkbox" id="allToggle" role="switch" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+  </section>
+
+  <section class="card tools" id="tools">
+    <button type="button" class="tool" id="ocrBtn">
+      <strong>Copy text from the screen</strong>
+      <small>Drag over text in images, canvas or scrambled fonts (OCR)</small>
+    </button>
+    <button type="button" class="tool" id="pdfBtn" hidden>
+      <strong>Open this PDF as text</strong>
+      <small>Every page as plain text, even if copying is restricted</small>
+    </button>
+  </section>
+
+  <section class="card" id="listCard" hidden>
+    <div class="list-head">Unlocked sites <span id="count"></span></div>
+    <ul id="siteList"></ul>
+  </section>
+
+  <details class="card fold">
+    <summary>Settings</summary>
+    <label class="row toggle">
+      <span>
+        <strong>Unlock embedded frames</strong>
+        <small>Text boxes and widgets from other sites inside an unlocked page</small>
+      </span>
+      <input type="checkbox" id="embedsToggle" role="switch" />
+      <span class="switch" aria-hidden="true"></span>
+    </label>
+    <label class="field">
+      <span>Speed of “Type clipboard text”</span>
+      <select id="typeDelay">
+        <option value="5">Very fast (5 ms per character)</option>
+        <option value="15">Fast (15 ms per character)</option>
+        <option value="40">Medium (40 ms per character)</option>
+        <option value="100">Slow (100 ms per character)</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Language for reading text from images (OCR)</span>
+      <select id="ocrLang"></select>
+    </label>
+  </details>
+
+  <details class="card fold">
+    <summary>Still can't copy?</summary>
+    <ul class="help">
+      <li><strong>Text in an image, a canvas or a scrambled font:</strong> right-click it → the CPC
+        menu → <em>Copy text from…</em>, or use <em>Copy text from the screen</em> above.</li>
+      <li><strong>Something invisible over the text:</strong> CPC removes most such layers by itself.
+        If not, right-click the text → <em>Remove invisible layer here</em>.</li>
+      <li><strong>The site rejects pasted text:</strong> right-click the text box → <em>Type clipboard
+        text here</em>. The text goes in one character at a time. A site that checks for real
+        keystrokes can still tell.</li>
+      <li><strong>A text box embedded from another site:</strong> keep <em>Unlock embedded frames</em>
+        on (Settings), then reload the page.</li>
+      <li><strong>Exams, proctoring and lockdown browsers</strong> turn extensions off or run outside
+        Chrome, so CPC can't work there.</li>
+      <li><strong>Managed Chrome:</strong> a school or workplace can block extensions on some sites.
+        CPC can't override that.</li>
+    </ul>
+  </details>
+
+  <section class="tips" id="tips"></section>
+
+  <p class="error" id="error" hidden></p>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* Inserted with cssOrigin "USER": user !important beats author !important,
+   including inline style="user-select: none !important". */
+*,
+*::before,
+*::after {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Some sites hide the selection highlight instead of blocking it. */
+*::selection {
+  background-color: #3390ff !important;
+  color: #ffffff !important;
+}
+
+/* Invisible layers over text, found by content/unlock.js: clicks and drags
+   go through them to the text underneath. */
+[data-cpc-passthrough] {
+  pointer-events: none !important;
+}
+
+/* Text the page made unclickable with pointer-events: none
+   ("Remove invisible layer here"). */
+[data-cpc-pointer] {
+  pointer-events: auto !important;
+}
+
+/* Set for a moment while CPC looks for the text under the pointer, so every
+   element can be hit-tested. */
+html[data-cpc-probe] * {
+  pointer-events: auto !important;
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CPC — Copy text from the screen</title>
+  <link rel="stylesheet" href="ocr.css" />
+</head>
+<body>
+  <header class="tabbar">
+    <img src="../icons/icon32.png" alt="" width="20" height="20" />
+    <strong>CPC</strong>
+    <span>Copy text from the screen</span>
+  </header>
+
+  <div id="stage">
+    <img id="shot" alt="" draggable="false" />
+    <div id="shade"></div>
+    <div id="marks"></div>
+    <div id="box" hidden></div>
+  </div>
+
+  <div id="hint" hidden>Drag over the text you want to copy · <kbd>Esc</kbd> to cancel</div>
+
+  <aside id="panel" hidden role="dialog" aria-labelledby="panelTitle">
+    <header class="panel-head">
+      <strong id="panelTitle">Text found</strong>
+      <button type="button" id="closeBtn" class="icon" aria-label="Close">×</button>
+    </header>
+    <div id="status" class="status" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="statusText"></span>
+    </div>
+    <textarea id="result" spellcheck="false" hidden aria-label="Recognized text"></textarea>
+    <div class="row">
+      <select id="lang" aria-label="Language of the text"></select>
+      <button type="button" id="againBtn">Select again</button>
+      <button type="button" id="copyBtn" class="primary" disabled>Copy</button>
+    </div>
+    <p id="note" class="note"></p>
+  </aside>
+
+  <script type="module" src="ocr.js"></script>
+</body>
+</html>

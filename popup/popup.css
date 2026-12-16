@@ -1,0 +1,394 @@
+:root {
+  --bg: #f7f7f8;
+  --card: #ffffff;
+  --text: #18181b;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --accent: #16a34a;
+  --accent-soft: #dcfce7;
+  --warn: #92400e;
+  --warn-bg: #fef3c7;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181b;
+    --card: #232327;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --border: #34343a;
+    --accent-soft: #14532d;
+    --warn: #fde68a;
+    --warn-bg: #3f2d0a;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.1;
+}
+
+.sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.host {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.row small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Toggle switch */
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border);
+  transition: background 0.15s;
+}
+
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+  transition: transform 0.15s;
+}
+
+.toggle input:checked + .switch {
+  background: var(--accent);
+}
+
+.toggle input:checked + .switch::after {
+  transform: translateX(16px);
+}
+
+.toggle input:focus-visible + .switch {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toggle input:disabled + .switch {
+  opacity: 0.55;
+}
+
+.toggle:has(input:disabled) {
+  cursor: default;
+}
+
+.notice {
+  margin-top: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: var(--warn-bg);
+  color: var(--warn);
+  font-size: 12px;
+}
+
+.notice button {
+  display: block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unsupported {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.list-head {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.list-head span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+#siteList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 140px;
+  overflow-y: auto;
+}
+
+#siteList li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-top: 1px solid var(--border);
+}
+
+#siteList li:first-child {
+  border-top: 0;
+}
+
+#siteList li span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#siteList button {
+  flex: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+#siteList button:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.tips {
+  color: var(--muted);
+  font-size: 11.5px;
+  padding: 2px 2px 0;
+}
+
+.tips p {
+  margin: 4px 0;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--text);
+  font: 11px/1.5 ui-monospace, Consolas, monospace;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: #dc2626;
+  font-size: 12px;
+}
+
+.notice[hidden],
+[hidden] {
+  display: none !important;
+}
+
+/* What CPC can do on this page */
+.page-status strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.page-status p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.status-actions:empty {
+  display: none;
+}
+
+.status-actions button {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.status-actions button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Tools */
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+}
+
+.tool {
+  display: block;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tool:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.tool:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.tool small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* Settings / help folds */
+.fold summary {
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold summary::after {
+  content: "▸";
+  float: right;
+  color: var(--muted);
+}
+
+.fold[open] summary::after {
+  content: "▾";
+}
+
+.fold[open] summary {
+  margin-bottom: 8px;
+}
+
+.field {
+  display: block;
+  margin-top: 10px;
+}
+
+.field span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.field select {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.help {
+  margin: 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.help li {
+  margin-bottom: 6px;
+}
+
+.help strong {
+  color: var(--text);
+}
+
+.tips a {
+  color: var(--accent);
+}
